@@ -38,7 +38,7 @@ Two credential types are provided — pick whichever fits your setup. Both are *
 ## Operations
 
 ### Item
-- **Create** — pick a project, set title and optional fields (type, status, priority, value/effort, story points, labels, areas, assignee, due date, parent, dependencies, custom fields)
+- **Create** — pick a project, set title and optional fields (type, status, priority, story points, labels, areas, assignee, due date, parent, dependencies, custom fields)
 - **Get** / **Get Many** — one item, or a project's items
 - **Update** — patch any item field, including the definition-of-done checklist and watchers
 - **Move** — change status and/or position in the Kanban column
@@ -48,7 +48,7 @@ Two credential types are provided — pick whichever fits your setup. Both are *
 
 ### Comment
 - **Get Many** — list comments of an item
-- **Create** — add a comment / question / answer
+- **Create** — add a comment or an answer
 - **Update** / **Delete**
 
 ### Attachment
@@ -112,6 +112,7 @@ The **ProjectFlow Trigger** node registers a webhook on the selected project whe
 - `worklog.created`
 - `canvas.created`, `canvas.updated`, `canvas.deleted`
 - `member.added`, `member.removed`, `member.roleChanged`
+- `question.asked`, `question.answered`, `question.withdrawn`, `question.resolved` (questions at an item)
 - `project.ownerChanged`, `project.moved`, `project.archived`, `project.restored`
 
 Comment and discussion text is part of the payload and is sent to this webhook. Every delivery carries a `changes` array next to `data` where the event knows what changed.
@@ -122,6 +123,8 @@ Incoming deliveries are verified via the `X-Webhook-Signature` header (HMAC-SHA2
 
 ## Caveats
 
+- **0.4.0 needs a current ProjectFlow server.** Discussion messages and thread replies use `/api/v1/messages`, which servers have since December 2026. Stay on 0.3.0 with an older self-hosted instance.
+- **An item's type is set on creation.** The API refuses a type change through *Item → Update*, so the field was removed in 0.4.0.
 - **Delete really deletes.** *Item → Delete* calls `DELETE /api/v1/items/:id`, which removes the item for good and strips it from other items' dependency lists. Up to 0.1.1 this operation was labelled "Delete (Archive)" and described as a soft delete, which it never was. Use *Archive* for the soft version.
 - **Time tracking is off by default.** A project has to switch it on before any Work Log operation succeeds; otherwise the API answers *Time tracking is disabled for this project*. The report additionally needs the project's time report left enabled.
 - **Search results are capped by the server** at 20 by default and 100 at most. *Return All* on *Item → Search* therefore means "up to 100", not "everything".

@@ -93,13 +93,15 @@ export async function getStatuses(this: ILoadOptionsFunctions): Promise<INodePro
 
 /**
  * loadOptions: list the custom item types defined on the selected project,
- * plus the three built-in types.
+ * plus the built-in types.
  */
 export async function getItemTypes(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 	const builtIn: INodePropertyOptions[] = [
 		{ name: 'Idea', value: 'idea' },
 		{ name: 'Feature', value: 'feature' },
 		{ name: 'Bug', value: 'bug' },
+		{ name: 'Task', value: 'task' },
+		{ name: 'Epic', value: 'epic' },
 	];
 	const projectId = this.getNodeParameter('projectId', '') as string;
 	if (!projectId) return builtIn;

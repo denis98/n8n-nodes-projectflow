@@ -200,13 +200,6 @@ export const discussionFields: INodeProperties[] = [
 					'An optional headline. Usually left out — a chat message has none, and the first line of the body stands in.',
 			},
 			{ displayName: 'Area ID', name: 'areaId', type: 'string', default: '' },
-			{
-				displayName: 'Linked Item IDs',
-				name: 'linkedItemIds',
-				type: 'string',
-				typeOptions: { multipleValues: true },
-				default: [],
-			},
 		],
 	},
 	{
