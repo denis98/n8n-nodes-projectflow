@@ -223,9 +223,7 @@ export class ProjectFlow implements INodeType {
 						description: 'Items that must be finished first. A dependency cycle is refused.',
 					},
 					{ displayName: 'Description', name: 'description', type: 'string', typeOptions: { rows: 4 }, default: '' },
-					{ displayName: 'Draft', name: 'draft', type: 'boolean', default: false },
 					{ displayName: 'Due Date', name: 'dueDate', type: 'dateTime', default: '' },
-					{ displayName: 'Effort (1-5)', name: 'effort', type: 'number', typeOptions: { minValue: 1, maxValue: 5 }, default: 3 },
 					{
 						displayName: 'Internal',
 						name: 'internal',
@@ -308,7 +306,6 @@ export class ProjectFlow implements INodeType {
 						default: 'feature',
 						description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
 					},
-					{ displayName: 'Value (1-5)', name: 'value', type: 'number', typeOptions: { minValue: 1, maxValue: 5 }, default: 3 },
 				],
 			},
 
@@ -357,14 +354,7 @@ export class ProjectFlow implements INodeType {
 						description: 'Replaces the dependency list. A cycle is refused.',
 					},
 					{ displayName: 'Description', name: 'description', type: 'string', typeOptions: { rows: 4 }, default: '' },
-					{
-						displayName: 'Draft',
-						name: 'draft',
-						type: 'boolean',
-						default: false,
-					},
 					{ displayName: 'Due Date', name: 'dueDate', type: 'dateTime', default: '' },
-					{ displayName: 'Effort (1-5)', name: 'effort', type: 'number', typeOptions: { minValue: 1, maxValue: 5 }, default: 3 },
 					{
 						displayName: 'Internal',
 						name: 'internal',
@@ -428,14 +418,6 @@ export class ProjectFlow implements INodeType {
 							'One of 1, 2, 3, 5, 8, 13, 21. The backend refuses any other number. Needs story points switched on for the project.',
 					},
 					{ displayName: 'Title', name: 'title', type: 'string', default: '' },
-					{
-						displayName: 'Type',
-						name: 'type',
-						type: 'string',
-						default: '',
-						description: 'New item type, or a custom type ID',
-					},
-					{ displayName: 'Value (1-5)', name: 'value', type: 'number', typeOptions: { minValue: 1, maxValue: 5 }, default: 3 },
 					{
 						displayName: 'Watcher User IDs',
 						name: 'watcherIds',
@@ -527,7 +509,6 @@ export class ProjectFlow implements INodeType {
 				type: 'options',
 				options: [
 					{ name: 'Comment', value: 'comment' },
-					{ name: 'Question', value: 'question' },
 					{ name: 'Answer', value: 'answer' },
 				],
 				default: 'comment',
@@ -852,7 +833,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'GET',
-							`/api/v1/discussions/project/${projectId}`,
+							`/api/v1/messages/project/${projectId}`,
 							{},
 							filters,
 						);
@@ -861,7 +842,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'GET',
-							`/api/v1/discussions/${discussionId}`,
+							`/api/v1/messages/${discussionId}`,
 						);
 					} else if (operation === 'create') {
 						const projectId = this.getNodeParameter('projectId', i) as string;
@@ -873,7 +854,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'POST',
-							'/api/v1/discussions',
+							'/api/v1/messages',
 							payload,
 						);
 					} else if (operation === 'update') {
@@ -882,7 +863,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'PATCH',
-							`/api/v1/discussions/${discussionId}`,
+							`/api/v1/messages/${discussionId}`,
 							body,
 						);
 					} else if (operation === 'convertItem') {
@@ -891,7 +872,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'POST',
-							`/api/v1/discussions/${discussionId}/convert-item`,
+							`/api/v1/messages/${discussionId}/convert-item`,
 							body,
 						);
 					} else if (operation === 'delete') {
@@ -899,7 +880,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'DELETE',
-							`/api/v1/discussions/${discussionId}`,
+							`/api/v1/messages/${discussionId}`,
 						);
 						responseData = emptyToSuccess(responseData, discussionId);
 					}
@@ -909,7 +890,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'GET',
-							`/api/v1/discussions/${discussionId}/posts`,
+							`/api/v1/messages/${discussionId}/replies`,
 						);
 					} else if (operation === 'create') {
 						const discussionId = this.getNodeParameter('discussionId', i) as string;
@@ -918,7 +899,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'POST',
-							`/api/v1/discussions/${discussionId}/posts`,
+							`/api/v1/messages/${discussionId}/replies`,
 							{ content, ...additional },
 						);
 					} else if (operation === 'update') {
@@ -927,7 +908,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'PATCH',
-							`/api/v1/discussions/posts/${postId}`,
+							`/api/v1/messages/replies/${postId}`,
 							body,
 						);
 					} else if (operation === 'delete') {
@@ -935,7 +916,7 @@ export class ProjectFlow implements INodeType {
 						responseData = await projectFlowApiRequest.call(
 							this,
 							'DELETE',
-							`/api/v1/discussions/posts/${postId}`,
+							`/api/v1/messages/replies/${postId}`,
 						);
 						responseData = emptyToSuccess(responseData, postId);
 					}
